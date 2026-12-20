@@ -1,46 +1,44 @@
-"""Backup-plan sentence for a dead Wi-Fi, written to entry.txt."""
+"""Emit the one-sentence Wi-Fi backup plan to entry.txt."""
 
 # SPDX-License-Identifier: MIT
 
-import os
+from os import environ, makedirs
+from os.path import join
 
-# Why this line, against the brief in order: it states a plan, not a
-# mood -- go next door and ask for asylum. The surprise is social, not
-# technical: six years beside these people and the outage is what
-# finally forces an introduction. The last clause reframes the
-# narrator as a stray animal hoping the neighbor's router adopts him,
-# which is the part a listener repeats. One sentence throughout, no
-# links or names, and every clause earns its place read aloud.
-# 140 characters of the 240 allowed; the spare room stays spare.
-PARTS = (
+# The joke is social: six years next door without an introduction,
+# and a dead router finally supplies the excuse to knock. Calling
+# myself a stray turns a password request into an adoption plea,
+# which is the image that sticks. The gate allows 240 characters;
+# this stays well inside it so nothing feels padded.
+CLAUSES = [
     "When the Wi-Fi dies, I knock next door,",
     "introduce myself after six years of living beside them,",
     "and ask if their router is taking in strays.",
-)
-SENTENCE = " ".join(PARTS)
+]
+ENTRY = " ".join(CLAUSES)
 
 
-def check(sentence):
-    """Refuse anything the gate or the brief would refuse."""
-    if not 1 <= len(sentence) <= 240:
-        raise ValueError(len(sentence))
-    if sentence.count(".") != 1 or not sentence.endswith("."):
-        raise ValueError("not one sentence")
-    if not sentence.isascii() or "  " in sentence:
-        raise ValueError("spacing or encoding")
-    for beat in ("Wi-Fi dies", "six years", "strays"):
-        if beat not in sentence:
-            raise ValueError(beat)
+def validate(text):
+    """Guard the format rules before anything is written."""
+    if len(text) < 1 or len(text) > 240:
+        raise ValueError("length outside the gate")
+    if text.count(".") != 1:
+        raise ValueError("exactly one full stop required")
+    if not text.endswith("."):
+        raise ValueError("sentence must end with a full stop")
+    if "  " in text or text != text.strip():
+        raise ValueError("spacing is not clean")
+    if not text.isascii():
+        raise ValueError("plain ASCII only")
 
 
-def main():
-    check(SENTENCE)
-    folder = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(folder, exist_ok=True)
-    target = os.path.join(folder, "entry.txt")
-    with open(target, "w", encoding="utf-8") as handle:
-        handle.write(SENTENCE)
+def run():
+    validate(ENTRY)
+    out_dir = environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
+    makedirs(out_dir, exist_ok=True)
+    with open(join(out_dir, "entry.txt"), "w", encoding="utf-8") as fh:
+        fh.write(ENTRY)
 
 
 if __name__ == "__main__":
-    main()
+    run()

@@ -1,22 +1,26 @@
 # Wi-Fi Dies, One Sentence: The Funny Backup Plan
 
-Entry for the make.fun bounty of the same name:
+A make.fun entry for the bounty at
 https://make.fun/bounty/u-quiet-pika-28-9142-wi-fi-dies-one-sentence-the-ae9686d8
 
 [![make.fun](https://make.fun/badge/u-quiet-pika-28-9142-wi-fi-dies-one-sentence-the-ae9686d8.svg)](https://make.fun/bounty/u-quiet-pika-28-9142-wi-fi-dies-one-sentence-the-ae9686d8?utm_source=github&utm_medium=readme&utm_campaign=u-quiet-pika-28-9142-wi-fi-dies-one-sentence-the-ae9686d8)
 [![rank](https://make.fun/badge/u-quiet-pika-28-9142-wi-fi-dies-one-sentence-the-ae9686d8/Dimah28/makefun-wifi-dies-20261220/rank.svg)](https://make.fun/bounty/u-quiet-pika-28-9142-wi-fi-dies-one-sentence-the-ae9686d8/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-quiet-pika-28-9142-wi-fi-dies-one-sentence-the-ae9686d8)
 [![reward](https://make.fun/badge/u-quiet-pika-28-9142-wi-fi-dies-one-sentence-the-ae9686d8/Dimah28/makefun-wifi-dies-20261220/reward.svg)](https://make.fun/bounty/u-quiet-pika-28-9142-wi-fi-dies-one-sentence-the-ae9686d8?utm_source=github&utm_medium=readme&utm_campaign=u-quiet-pika-28-9142-wi-fi-dies-one-sentence-the-ae9686d8)
 
-The plan, in one sentence: when the connection dies, knock next door,
-finally introduce yourself after six years, and ask whether the
-neighbor's router is taking in strays.
+## The idea
 
-`main.py` uses only the Python standard library and no network. It
-validates the sentence (one full stop, ASCII, inside the 1-240
-character gate), then writes it to `/output/entry.txt`, or to
-`$MAKEFUN_OUTPUT_DIR/entry.txt` when that variable is set.
+No signal, no panic: the backup plan is the neighbor. Six years of
+living side by side without names, and the outage finally forces a
+knock, an introduction, and a hopeful plea for router asylum.
 
-Try it: `MAKEFUN_OUTPUT_DIR=out python3 main.py && cat out/entry.txt`
+## How it runs
+
+Standard library only, no network access. The script checks the
+sentence against the gate (single full stop, ASCII, 1-240
+characters) and stores it as `entry.txt` inside
+`$MAKEFUN_OUTPUT_DIR`, defaulting to `/output`.
+
+Local check: `MAKEFUN_OUTPUT_DIR=out python3 main.py && cat out/entry.txt`
 
 ---
 
